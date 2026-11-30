@@ -1,0 +1,47 @@
+{
+  "signature": "MovieLens ml-latest-small:9742:100836:610",
+  "report": {
+    "splitMethod": "Per-user stratified 80% train / 20% held-out test split (zero data leakage)",
+    "trainRatingsCount": 80896,
+    "testRatingsCount": 19940,
+    "evaluatedUsersCount": 151,
+    "relevanceThreshold": 3.5,
+    "k": 10,
+    "models": [
+      {
+        "modelId": "popularity",
+        "name": "Popularity Baseline",
+        "description": "Non-personalized Bayesian damped global item average ranking movies by overall community consensus.",
+        "rmse": 0.9846,
+        "mae": 0.767,
+        "precisionAt10": 0.1258,
+        "recallAt10": 0.0924,
+        "coverage": 0.0043,
+        "trainTimeMs": 4
+      },
+      {
+        "modelId": "item_cf",
+        "name": "Item-Based Collaborative Filtering",
+        "description": "Sparse cosine similarity across user-rating vectors with shrinkage weighting, K=35 nearest neighbors, and mean-deviation prediction.",
+        "rmse": 0.928,
+        "mae": 0.6943,
+        "precisionAt10": 0.2026,
+        "recallAt10": 0.1651,
+        "coverage": 0.0221,
+        "trainTimeMs": 7988
+      },
+      {
+        "modelId": "svd",
+        "name": "Truncated SVD (Matrix Factorization)",
+        "description": "Regularized 20-factor biased latent factor model trained via stochastic gradient descent on sparse training ratings.",
+        "rmse": 0.8765,
+        "mae": 0.6714,
+        "precisionAt10": 0.0483,
+        "recallAt10": 0.0248,
+        "coverage": 0.0047,
+        "trainTimeMs": 388
+      }
+    ],
+    "computedAt": "2026-11-30T12:38:01.368Z"
+  }
+}

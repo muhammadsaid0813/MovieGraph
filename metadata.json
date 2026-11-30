@@ -1,0 +1,6 @@
+{
+  "name": "MovieGraph",
+  "description": "3D AI-powered movie recommendation and discovery platform using item-based collaborative filtering and interactive 3D similarity graphs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
